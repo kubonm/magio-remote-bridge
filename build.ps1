@@ -1,5 +1,5 @@
 <#
-  Builds dist\MagioRemoteBridge\MagioRemoteBridge.exe and release\MagioRemoteBridge-<version>.zip
+  Builds dist\MagioRemoteBridge\MagioRemoteBridge.exe and release\MagioRemoteBridge-<version>.exe
 
     .\build.ps1                 # build
     .\build.ps1 -Python py      # use another Python (3.11+)
@@ -63,10 +63,12 @@ $dist = Join-Path $WorkDir "dist"
     "$root\main.py"
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller failed" }
 
-# zip it into release\ next to the sources
+# pack it into one exe in release\ next to the sources
 New-Item -ItemType Directory -Force (Join-Path $root "release") | Out-Null
-$zip = Join-Path $root "release\MagioRemoteBridge-$version.zip"
+$zip = Join-Path $WorkDir "app.zip"
+$exe = Join-Path $root "release\MagioRemoteBridge-$version.exe"
 if (Test-Path $zip) { Remove-Item $zip }
 Compress-Archive -Path (Join-Path $dist "MagioRemoteBridge") -DestinationPath $zip
+& "$root\tools\make_exe.ps1" -Zip $zip -Out $exe
 Write-Host "Done: $dist\MagioRemoteBridge\MagioRemoteBridge.exe"
-Write-Host "      $zip"
+Write-Host "      $exe"

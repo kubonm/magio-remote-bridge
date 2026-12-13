@@ -10,6 +10,17 @@ map its buttons yourself.
 
 ![icon](rb/assets/app.png)
 
+![Buttons](docs/screenshots/buttons.png)
+
+<details>
+<summary>More screenshots</summary>
+
+![Setup](docs/screenshots/setup.png)
+![Voice typing](docs/screenshots/voice.png)
+![Options](docs/screenshots/options.png)
+
+</details>
+
 ## Features
 
 - **Any button, any action** – keys and shortcuts, media keys, web pages, programs, sleep / lock,
@@ -42,13 +53,13 @@ map its buttons yourself.
 
 ## Installing
 
-1. Download `MagioRemoteBridge-1.0.zip` from the releases and unzip it anywhere.
-2. Double-click `MagioRemoteBridge.exe`.
+1. Download `MagioRemoteBridge-1.0.exe` from the [releases](https://git.kjubounmedia.com/kubonm/magio-remote-bridge/releases).
+2. Double-click it. The app unpacks itself to the temporary folder and opens its setup window.
 3. Click **Install** and allow the Windows prompt. A progress bar shows the installation; at the end click **Open settings**.
 
 The app is copied to `C:\Program Files\Magio Remote Bridge`, added to the Start menu and to
 *Settings → Apps → Installed apps*, and registered as a background task that starts when you sign in
-(and restarts if it stops). The unzipped folder can be deleted afterwards.
+(and restarts if it stops). The downloaded file can be deleted afterwards.
 
 To use it without installing, click **Run without installing** instead; it then runs until you quit it or sign out. Running a newer version's exe offers **Update**, which keeps your settings.
 
@@ -104,7 +115,7 @@ Requires Python 3.11+ (tested with 3.14).
 
 The script creates a virtual environment and builds with PyInstaller in
 `%LOCALAPPDATA%\MagioRemoteBridge-build` (so the sources can be on a network drive),
-then writes `release\MagioRemoteBridge-<version>.zip`.
+then packs the app into one file, `release\MagioRemoteBridge-<version>.exe`.
 
 To run from source without building:
 
@@ -143,6 +154,7 @@ python -m venv .venv
 | `rb/layouts.py` | ready-made button layouts for known remotes (add yours here) |
 | `rb/theme.py` | the window theme |
 | `tools/make_icon.py` | generates the icon |
+| `tools/make_exe.ps1`, `tools/launcher.cs` | pack the built app into one self-unpacking exe |
 
 ### How it works
 
