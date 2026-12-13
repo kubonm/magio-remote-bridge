@@ -1,0 +1,5 @@
+APP_NAME = "Magio Remote Bridge"
+APP_ID = "MagioRemoteBridge"
+VERSION = "1.0"
+COPYRIGHT = "made by kjubounmedia (https://kjubounmedia.com) & AI"
+WEBSITE = "https://kjubounmedia.com"

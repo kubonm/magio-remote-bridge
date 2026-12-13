@@ -1,0 +1,17 @@
+hidapi>=0.14
+pystray>=0.19
+Pillow>=10
+sv-ttk>=2.6
+pycaw>=20240210
+comtypes>=1.4
+SpeechRecognition>=3.10
+audioop-lts>=0.2; python_version >= "3.13"
+standard-aifc>=3.13; python_version >= "3.13"
+standard-chunk>=3.13; python_version >= "3.13"
+winrt-runtime>=2.0
+winrt-Windows.Devices.Bluetooth>=2.0
+winrt-Windows.Devices.Bluetooth.GenericAttributeProfile>=2.0
+winrt-Windows.Devices.Enumeration>=2.0
+winrt-Windows.Foundation>=2.0
+winrt-Windows.Foundation.Collections>=2.0
+winrt-Windows.Storage.Streams>=2.0
